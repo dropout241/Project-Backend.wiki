@@ -23,7 +23,7 @@ Containers provide many benefits and open up opportunities in a variety of compu
 * **Docker Image** : A copy of a kernel and snapshot of the rootfs, these images can be created and downloaded from an artifactory or created by the user.
 * **Docker Daemon** : The process that manages containers and runs docker images.
 * **Docker CLI** : The command line interface to communicate with the docker daemon, this occurs via a RESTful API that the docker daemon listens to.
-
+* **Docker Layer** : A layer is a set of modifications made to a base image, these layers can add, modify, or delete from the base image and layers below them, layers are stacked and can be reused across containers.
 ## Commands
 * `docker run <image-name>` : Docker will attempt to run the provided image without an interactive shell. If it cant find the image downloaded locally, it will attempt to pull the latest from the default artifactory. (to attach an interactive shell, add `-it` to the command)
 * `docker ps` : Docker Process Snapshot, lists the running docker containers and information about them.
