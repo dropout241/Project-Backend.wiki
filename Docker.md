@@ -25,7 +25,7 @@ Containers provide many benefits and open up opportunities in a variety of compu
 * **Docker CLI** : The command line interface to communicate with the docker daemon, this occurs via a RESTful API that the docker daemon listens to.
 
 ## Commands
-*`docker run <image-name>` : Docker will attempt to run the provided image without an interactive shell. If it cant find the image downloaded locally, it will attempt to pull the latest from the default artifactory. (to attach an interactive shell, add `-it` to the command)
+* `docker run <image-name>` : Docker will attempt to run the provided image without an interactive shell. If it cant find the image downloaded locally, it will attempt to pull the latest from the default artifactory. (to attach an interactive shell, add `-it` to the command)
 * `docker ps` : Docker Process Snapshot, lists the running docker containers and information about them.
 * `docker attach <container-name>` : Attach a shell to the docker container
 * `docker kill <container-id>` : Send the kill signal to the docker container
