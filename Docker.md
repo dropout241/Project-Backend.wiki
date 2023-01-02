@@ -51,3 +51,6 @@ docker run --entrypoint prog myimage executes prog (overriding both)
 ```
 
 This is a nice forum post that dives a little deeper into how the containers work [link](https://forums.docker.com/t/understanding-how-containers-work-at-a-low-level/102468/2)
+
+### Bind mounting 
+https://docs.docker.com/storage/bind-mounts/
