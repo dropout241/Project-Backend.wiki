@@ -24,13 +24,30 @@ Containers provide many benefits and open up opportunities in a variety of compu
 * **Docker Daemon** : The process that manages containers and runs docker images.
 * **Docker CLI** : The command line interface to communicate with the docker daemon, this occurs via a RESTful API that the docker daemon listens to.
 * **Docker Layer** : A layer is a set of modifications made to a base image, these layers can add, modify, or delete from the base image and layers below them, layers are stacked and can be reused across containers.
+* **Dockerfile** : A Dockerfile is a build recipe for a Docker image, more on the dockerfile below.
+* **.dockerignore** : An ignore file to prevent unwanted files from getting sent to the docker daemon from the docker client.
+
 ## Commands
 * `docker run <image-name>` : Docker will attempt to run the provided image without an interactive shell. If it cant find the image downloaded locally, it will attempt to pull the latest from the default artifactory. (to attach an interactive shell, add `-it` to the command)
 * `docker ps` : Docker Process Snapshot, lists the running docker containers and information about them.
 * `docker attach <container-name>` : Attach a shell to the docker container
 * `docker kill <container-id>` : Send the kill signal to the docker container
+* `docker search <some keyword>` : Search docker hub remote registry for images.
 
 ## The nitty-gritty
 An image is a snapshot of the filesystem/container that contains all the resources necessary to run the application. Images are often uploaded to a remote repository/artifactory where they can be downloaded for reuse. The docker engine will take the image and run it, creating a container. A container is the running instance of an image. 
+
+Layers are an important concept, when a docker container runs, an additional layer (with read and write access) is added on top of the image (which is a base os image + layers, all of which are read-only), this is called the container layer. New images can be made by taking a snapshot of the container layer and making a new image with it stacked on the rest.
+
+Builds are cached! so only commands with different hashes (something in the string is different) will be run, this allows us to not rebuild every time (unless we specify `--no-cache`) and it allows us to only rebuild the steps that are actually different.
+
+```
+CMD and ENTRYPOINT recap
+docker run myimage executes ENTRYPOINT + CMD
+
+docker run myimage args executes ENTRYPOINT + args (overriding CMD)
+
+docker run --entrypoint prog myimage executes prog (overriding both)
+```
 
 This is a nice forum post that dives a little deeper into how the containers work [link](https://forums.docker.com/t/understanding-how-containers-work-at-a-low-level/102468/2)
