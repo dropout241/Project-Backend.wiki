@@ -2,10 +2,13 @@
 
 For reproducibility and safety of my macbook, im going to try to develop this application in a docker environment
 
-[Getting started Blog](https://ddanilov.me/dockerized-cpp-build)
-[Microsoft development blog on docker](https://devblogs.microsoft.com/cppblog/c-development-with-docker-containers-in-visual-studio-code/)
+- [Dockerized C++ Quick start](https://ddanilov.me/dockerized-cpp-build)
 
-[Everything Docker](https://container.training/intro-selfpaced.yml.html#1) This resource should pretty much do it all if you want to learn about docker and containers, i will be exclusively using this resource as well as the two resources above for my docker development/knowledge.
+- [Microsoft development blog](https://devblogs.microsoft.com/cppblog/c-development-with-docker-containers-in-visual-studio-code/)
+
+- [Everything Docker Presentation](https://container.training/intro-selfpaced.yml.html#1) This resource should pretty much do it all if you want to learn 
+
+about docker and containers, i will be exclusively using this resource as well as the two resources above for my docker development/knowledge.
 ## What is Docker ?
 
 Docker is a Platform as as service that provides virtualization to run containers. A container is analogous to a VM, except it sits on top of the host operating system and doesn't virtualize the hardware resources. VM Images contain far more resources than container images, such as their own copy of an OS. VM images are often 100-1000x the size of container images and take far longer to startup and teardown. Containers provide a way to offer a reproducible filesystem, network setup, and other resources in what is known as an _Image_, this image allows for the application to be shipped and run in a container.
